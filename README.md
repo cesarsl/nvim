@@ -1,11 +1,10 @@
-# NeoVim Personal Setup
+# Neovim Personal Setup
 
-I've been experimenting with this for a while now. I’ve always enjoyed Lua scripting,
-dating back to my days of creating World of Warcraft add-ons, though that’s a story for
-another time. NeoVim has become my go-to text editor, transformed into a full-fledged
-IDE through plugins, and it’s what I rely on for my daily work. To me, coding is like a
-craft, where the tools you choose, just like a painter carefully selecting brushes and
-colors to suit their style, are the ones that make you feel the most at ease.
+I've been refining this config for a while. I've enjoyed Lua ever since writing World of
+Warcraft add-ons years ago, though that's a story for another time. Neovim is my daily
+editor, kept minimal and shaped into an IDE with built-in features and a small set of
+plugins. To me, coding is a craft, and the right tools are the ones that feel natural in
+your hands, like a painter choosing brushes and colors to fit their style.
 
 ## Stack (Neovim 0.13)
 
