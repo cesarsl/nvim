@@ -1,20 +1,30 @@
 local api = vim.api
 
-api.nvim_create_augroup('UI', { clear = true })
+local ui_group = api.nvim_create_augroup('UserUI', { clear = true })
 
-api.nvim_create_autocmd({ 'VimEnter' }, {
-  group = 'UI',
+api.nvim_create_autocmd('ColorScheme', {
+  group = ui_group,
   callback = function()
-    api.nvim_command('hi Normal ctermbg=NONE guibg=NONE')
-    api.nvim_command('hi SignColumn ctermbg=NONE guibg=NONE')
-  end
+    api.nvim_set_hl(0, 'Normal', { bg = 'NONE' })
+    api.nvim_set_hl(0, 'SignColumn', { bg = 'NONE' })
+  end,
 })
 
-api.nvim_create_augroup('LspFormatting', {})
-
-api.nvim_create_autocmd({ 'BufWritePre' }, {
-  group = 'LspFormatting',
+api.nvim_create_autocmd('TermOpen', {
+  group = ui_group,
   callback = function()
-    vim.lsp.buf.format()
-  end
+    vim.opt_local.number = false
+    vim.opt_local.relativenumber = false
+    vim.opt_local.signcolumn = 'no'
+  end,
+})
+
+local ft_group = api.nvim_create_augroup('UserFileType', { clear = true })
+
+api.nvim_create_autocmd('FileType', {
+  group = ft_group,
+  callback = function(args)
+    vim.opt_local.formatoptions:remove({ 'c', 'r', 'o' })
+    pcall(vim.treesitter.start, args.buf)
+  end,
 })

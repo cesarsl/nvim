@@ -1,5 +1,6 @@
-require('core.options')
 require('core.globals')
+require('core.options')
 require('core.keybind')
 require('core.autocmd')
-require('core.plugin_manager')
+require('plugin')
+require('lsp')
