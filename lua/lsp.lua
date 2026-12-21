@@ -45,6 +45,59 @@ lsp.config('lua_ls', {
   },
 })
 
+-- Schema validation/completion for yamlls
+lsp.config('yamlls', {
+  settings = {
+    yaml = {
+      schemas = {
+        kubernetes = {
+          'k8s.yml',
+          'k8s.yaml',
+          'k8s-*.{yml,yaml}',
+          '*.k8s.{yml,yaml}',
+          'k8s/**/*.{yml,yaml}',
+          '*/k8s/**/*.{yml,yaml}',
+        },
+        ['https://json.schemastore.org/github-workflow.json'] = '.github/workflows/*.{yml,yaml}',
+        ['https://json.schemastore.org/dependabot-2.0.json'] = '.github/dependabot.{yml,yaml}',
+        ['https://gitlab.com/gitlab-org/gitlab/-/raw/master/app/assets/javascripts/editor/schema/ci.json'] = '.gitlab-ci.{yml,yaml}',
+        ['https://json.schemastore.org/pre-commit-config.json'] = '.pre-commit-config.{yml,yaml}',
+      },
+    },
+  },
+})
+
+-- Schema validation/completion for jsonls
+lsp.config('jsonls', {
+  init_options = {
+    provideFormatter = true,
+    handledSchemaProtocols = { 'file', 'http', 'https' },
+  },
+  settings = {
+    json = {
+      validate = { enable = true },
+      schemas = {
+        {
+          fileMatch = { 'package.json' },
+          url = 'https://json.schemastore.org/package.json',
+        },
+        {
+          fileMatch = { 'tsconfig.json', 'tsconfig.*.json' },
+          url = 'https://json.schemastore.org/tsconfig.json',
+        },
+        {
+          fileMatch = { '.luarc.json', '.luarc.jsonc' },
+          url = 'https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json',
+        },
+        {
+          fileMatch = { '.prettierrc', '.prettierrc.json' },
+          url = 'https://json.schemastore.org/prettierrc.json',
+        },
+      },
+    },
+  },
+})
+
 -- Register docker-compose filetype so docker_compose_language_service attaches
 vim.filetype.add({
   filename = {
