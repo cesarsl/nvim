@@ -34,6 +34,6 @@ local yank_group = api.nvim_create_augroup('UserYank', { clear = true })
 api.nvim_create_autocmd('TextYankPost', {
   group = yank_group,
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
 })
