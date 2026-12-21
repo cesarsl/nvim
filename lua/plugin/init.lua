@@ -5,6 +5,36 @@ if vim.uv.fs_stat(bruma_path) then
   vim.cmd.colorscheme('bruma-dark')
 end
 
+-- Bruma Dark highlights for mini.statusline and mini.tabline
+local function apply_bruma_mini_hl()
+  local hl = vim.api.nvim_set_hl
+  hl(0, 'MiniStatuslineModeNormal', { fg = '#1b1b1b', bg = '#84a5c1', bold = true })
+  hl(0, 'MiniStatuslineModeInsert', { fg = '#1b1b1b', bg = '#b5bd68', bold = true })
+  hl(0, 'MiniStatuslineModeVisual', { fg = '#1b1b1b', bg = '#b597be', bold = true })
+  hl(0, 'MiniStatuslineModeReplace', { fg = '#1b1b1b', bg = '#ec8281', bold = true })
+  hl(0, 'MiniStatuslineModeCommand', { fg = '#1b1b1b', bg = '#f0c674', bold = true })
+  hl(0, 'MiniStatuslineModeOther', { fg = '#1b1b1b', bg = '#7baea7', bold = true })
+  hl(0, 'MiniStatuslineDevinfo', { fg = '#e1e1e1', bg = '#363636' })
+  hl(0, 'MiniStatuslineFilename', { fg = '#94a3a5', bg = '#1b1b1b' })
+  hl(0, 'MiniStatuslineFileinfo', { fg = '#e1e1e1', bg = '#363636' })
+  hl(0, 'MiniStatuslineInactive', { fg = '#94a3a5', bg = '#141414' })
+
+  hl(0, 'MiniTablineFill', { bg = 'NONE' })
+  hl(0, 'MiniTablineHidden', { fg = '#94a3a5', bg = '#1b1b1b' })
+  hl(0, 'MiniTablineVisible', { fg = '#94a3a5', bg = '#1b1b1b' })
+  hl(0, 'MiniTablineCurrent', { fg = '#e1e1e1', bg = '#2e2e2e', bold = true })
+  hl(0, 'MiniTablineModifiedHidden', { fg = '#f0c674', bg = '#1b1b1b' })
+  hl(0, 'MiniTablineModifiedVisible', { fg = '#f0c674', bg = '#1b1b1b' })
+  hl(0, 'MiniTablineModifiedCurrent', { fg = '#f0c674', bg = '#2e2e2e', bold = true })
+  hl(0, 'MiniTablineTabpagesection', { fg = '#1b1b1b', bg = '#84a5c1', bold = true })
+end
+
+apply_bruma_mini_hl()
+vim.api.nvim_create_autocmd('ColorScheme', {
+  group = vim.api.nvim_create_augroup('BrumaMini', { clear = true }),
+  callback = apply_bruma_mini_hl,
+})
+
 -- Run :TSUpdate when nvim-treesitter is installed or updated
 vim.api.nvim_create_autocmd('PackChanged', {
   callback = function(ev)
@@ -19,109 +49,80 @@ vim.api.nvim_create_autocmd('PackChanged', {
 })
 
 vim.pack.add({
-  'https://github.com/nvim-lualine/lualine.nvim',
-  'https://github.com/akinsho/bufferline.nvim',
-  'https://github.com/lewis6991/gitsigns.nvim',
-  'https://github.com/ibhagwan/fzf-lua',
+  'https://github.com/nvim-mini/mini.nvim',
   'https://github.com/stevearc/conform.nvim',
   'https://github.com/neovim/nvim-lspconfig',
   'https://github.com/nvim-treesitter/nvim-treesitter',
 })
 
--- Lualine (Bruma Dark palette)
-local bruma_lualine = {
-  normal = {
-    a = { bg = '#84a5c1', fg = '#1b1b1b', gui = 'bold' },
-    b = { bg = '#363636', fg = '#e1e1e1' },
-    c = { bg = '#1b1b1b', fg = '#94a3a5' },
-  },
-  insert = {
-    a = { bg = '#b5bd68', fg = '#1b1b1b', gui = 'bold' },
-    b = { bg = '#363636', fg = '#e1e1e1' },
-    c = { bg = '#1b1b1b', fg = '#94a3a5' },
-  },
-  visual = {
-    a = { bg = '#b597be', fg = '#1b1b1b', gui = 'bold' },
-    b = { bg = '#363636', fg = '#e1e1e1' },
-    c = { bg = '#1b1b1b', fg = '#94a3a5' },
-  },
-  replace = {
-    a = { bg = '#ec8281', fg = '#1b1b1b', gui = 'bold' },
-    b = { bg = '#363636', fg = '#e1e1e1' },
-    c = { bg = '#1b1b1b', fg = '#94a3a5' },
-  },
-  command = {
-    a = { bg = '#f0c674', fg = '#1b1b1b', gui = 'bold' },
-    b = { bg = '#363636', fg = '#e1e1e1' },
-    c = { bg = '#1b1b1b', fg = '#94a3a5' },
-  },
-  inactive = {
-    a = { bg = '#1b1b1b', fg = '#94a3a5' },
-    b = { bg = '#1b1b1b', fg = '#94a3a5' },
-    c = { bg = '#141414', fg = '#94a3a5' },
-  },
-}
+-- mini.nvim modules
+require('mini.icons').setup()
+require('mini.ai').setup()
+require('mini.surround').setup()
+require('mini.diff').setup()
+local ministatusline = require('mini.statusline')
+ministatusline.setup({
+  use_icons = true,
+  content = {
+    active = function()
+      local mode, mode_hl = ministatusline.section_mode({ trunc_width = 9999 })
+      local git           = ministatusline.section_git({ trunc_width = 40 })
+      local diff          = ministatusline.section_diff({ trunc_width = 75 })
+      local diagnostics   = ministatusline.section_diagnostics({ trunc_width = 75 })
+      local lsp           = ministatusline.section_lsp({ trunc_width = 75 })
+      local filename      = ministatusline.section_filename({ trunc_width = 140 })
+      local fileinfo      = ministatusline.section_fileinfo({ trunc_width = 120 })
+      local location      = ministatusline.section_location({ trunc_width = 75 })
+      local search        = ministatusline.section_searchcount({ trunc_width = 75 })
 
-require('lualine').setup({
-  options = {
-    theme = bruma_lualine,
+      return ministatusline.combine_groups({
+        { hl = mode_hl,                  strings = { mode } },
+        { hl = 'MiniStatuslineDevinfo',  strings = { git, diff, diagnostics, lsp } },
+        '%<',
+        { hl = 'MiniStatuslineFilename', strings = { filename } },
+        '%=',
+        { hl = 'MiniStatuslineFileinfo', strings = { fileinfo } },
+        { hl = mode_hl,                  strings = { search, location } },
+      })
+    end,
   },
 })
 
--- Bufferline (Bruma Dark palette)
-local bufferline = require('bufferline')
-local bl_bg = '#141414'
-local bl_inactive = '#1b1b1b'
-local bl_active = '#2e2e2e'
-local bl_fg = '#e1e1e1'
-local bl_muted = '#94a3a5'
-
-bufferline.setup({
-  options = {
-    style_preset = {
-      bufferline.style_preset.no_italic,
+require('mini.tabline').setup({
+  show_icons = true,
+  tabpage_section = 'right',
+})
+require('mini.pick').setup({
+  window = {
+    config = {
+      border = 'rounded',
     },
-    separator_style = 'slant',
-    themeable = true,
-    indicator = {
-      style = 'none',
-    },
-    modified_icon = '●',
-    close_icon = '',
-    left_trunc_marker = '',
-    right_trunc_marker = '',
-    show_buffer_icons = false,
-  },
-  highlights = {
-    fill = { bg = bl_bg },
-    background = { fg = bl_muted, bg = bl_inactive },
-    buffer_visible = { fg = bl_muted, bg = bl_inactive },
-    buffer_selected = { fg = bl_fg, bg = bl_active, bold = true },
-    close_button = { fg = bl_muted, bg = bl_inactive },
-    close_button_visible = { fg = bl_muted, bg = bl_inactive },
-    close_button_selected = { fg = bl_fg, bg = bl_active },
-    modified = { fg = '#f0c674', bg = bl_inactive },
-    modified_visible = { fg = '#f0c674', bg = bl_inactive },
-    modified_selected = { fg = '#f0c674', bg = bl_active },
-    separator = { fg = bl_bg, bg = bl_inactive },
-    separator_visible = { fg = bl_bg, bg = bl_inactive },
-    separator_selected = { fg = bl_bg, bg = bl_active },
-    tab = { fg = bl_muted, bg = bl_inactive },
-    tab_selected = { fg = bl_fg, bg = bl_active, bold = true },
-    tab_separator = { fg = bl_bg, bg = bl_inactive },
-    tab_separator_selected = { fg = bl_bg, bg = bl_active },
-    tab_close = { fg = bl_muted, bg = bl_bg },
-    trunc_marker = { fg = bl_muted, bg = bl_bg },
   },
 })
 
--- Gitsigns
-require('gitsigns').setup()
-
--- Fuzzy finder (uses installed fzf + rg)
-require('fzf-lua').setup({
-  winopts = {
-    border = 'rounded',
+local miniclue = require('mini.clue')
+miniclue.setup({
+  triggers = {
+    { mode = 'n', keys = '<Leader>' },
+    { mode = 'x', keys = '<Leader>' },
+    { mode = 'n', keys = 'g' },
+    { mode = 'x', keys = 'g' },
+    { mode = 'n', keys = '<C-w>' },
+    { mode = 'n', keys = '[' },
+    { mode = 'n', keys = ']' },
+    { mode = 'n', keys = 'z' },
+    { mode = 'x', keys = 'z' },
+    { mode = 'i', keys = '<C-x>' },
+  },
+  clues = {
+    miniclue.gen_clues.g(),
+    miniclue.gen_clues.windows(),
+    miniclue.gen_clues.square_brackets(),
+    miniclue.gen_clues.z(),
+    miniclue.gen_clues.builtin_completion(),
+    { mode = 'n', keys = '<Leader>b', desc = '+Buffers' },
+    { mode = 'n', keys = '<Leader>c', desc = '+Code' },
+    { mode = 'n', keys = '<Leader>f', desc = '+Find' },
   },
 })
 

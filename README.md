@@ -9,7 +9,7 @@ your hands, like a painter choosing brushes and colors to fit their style.
 ## Stack (Neovim 0.13)
 
 - **Plugins**: built-in `vim.pack` (`nvim-pack-lock.json`)
-  - `lualine.nvim`, `bufferline.nvim`, `gitsigns.nvim`, `nvim-lspconfig`, `nvim-treesitter`
+  - `mini.nvim` (`ai`, `clue`, `diff`, `icons`, `pick`, `statusline`, `surround`, `tabline`), `conform.nvim`, `nvim-lspconfig`, `nvim-treesitter`
 - **Theme**: [Bruma Dark](https://github.com/cesarsl/bruma) (loaded from `~/Projects/github.com/cesarsl/bruma/nvim`)
 - **LSP**: native `vim.lsp.config` / `vim.lsp.enable` + built-in `vim.lsp.completion` (`autotrigger = true`)
   - `bashls`, `cssls`, `dockerls`, `docker_compose_language_service`, `gopls`, `jsonls`, `lua_ls`, `pyright`, `svelte`, `tsc`, `yamlls`
