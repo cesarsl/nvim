@@ -129,9 +129,12 @@ miniclue.setup({
 -- Formatting (falls back to LSP when no CLI formatter is installed)
 require('conform').setup({
   formatters_by_ft = {
+    c = { 'clang-format' },
+    cpp = { 'clang-format' },
     go = { 'gofmt' },
     lua = { 'stylua' },
     python = { 'ruff_format' },
+    rust = { 'rustfmt' },
     sh = { 'shfmt' },
     bash = { 'shfmt' },
     javascript = { 'prettierd', 'prettier', stop_after_first = true },
@@ -157,6 +160,9 @@ local ok_ts, ts = pcall(require, 'nvim-treesitter')
 if ok_ts and ts.install then
   ts.install({
     'bash',
+    'c',
+    'cmake',
+    'cpp',
     'css',
     'diff',
     'dockerfile',
@@ -174,6 +180,7 @@ if ok_ts and ts.install then
     'markdown_inline',
     'python',
     'regex',
+    'rust',
     'sql',
     'svelte',
     'toml',

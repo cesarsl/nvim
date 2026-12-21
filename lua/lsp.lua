@@ -115,6 +115,7 @@ vim.filetype.add({
 -- Enable language servers (requires binaries installed on PATH)
 lsp.enable({
   'bashls',
+  'clangd',
   'cssls',
   'dockerls',
   'docker_compose_language_service',
@@ -122,6 +123,7 @@ lsp.enable({
   'jsonls',
   'lua_ls',
   'pyright',
+  'rust_analyzer',
   'svelte',
   'tsc',
   'yamlls',
