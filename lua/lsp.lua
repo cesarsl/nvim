@@ -73,7 +73,7 @@ lsp.enable({
   'yamlls',
 })
 
--- Native completion + format-on-save per attached buffer
+-- Native completion per attached buffer (formatting is handled by conform.nvim)
 local lsp_group = api.nvim_create_augroup('UserLsp', { clear = true })
 
 api.nvim_create_autocmd('LspAttach', {
@@ -86,16 +86,6 @@ api.nvim_create_autocmd('LspAttach', {
 
     if client:supports_method('textDocument/completion') then
       lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
-    end
-
-    if client:supports_method('textDocument/formatting') then
-      api.nvim_create_autocmd('BufWritePre', {
-        group = api.nvim_create_augroup('UserLspFormat_' .. args.buf, { clear = true }),
-        buffer = args.buf,
-        callback = function()
-          lsp.buf.format({ bufnr = args.buf, id = client.id })
-        end,
-      })
     end
   end,
 })

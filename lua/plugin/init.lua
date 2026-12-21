@@ -22,6 +22,8 @@ vim.pack.add({
   'https://github.com/nvim-lualine/lualine.nvim',
   'https://github.com/akinsho/bufferline.nvim',
   'https://github.com/lewis6991/gitsigns.nvim',
+  'https://github.com/ibhagwan/fzf-lua',
+  'https://github.com/stevearc/conform.nvim',
   'https://github.com/neovim/nvim-lspconfig',
   'https://github.com/nvim-treesitter/nvim-treesitter',
 })
@@ -115,6 +117,38 @@ bufferline.setup({
 
 -- Gitsigns
 require('gitsigns').setup()
+
+-- Fuzzy finder (uses installed fzf + rg)
+require('fzf-lua').setup({
+  winopts = {
+    border = 'rounded',
+  },
+})
+
+-- Formatting (falls back to LSP when no CLI formatter is installed)
+require('conform').setup({
+  formatters_by_ft = {
+    go = { 'gofmt' },
+    lua = { 'stylua' },
+    python = { 'ruff_format' },
+    sh = { 'shfmt' },
+    bash = { 'shfmt' },
+    javascript = { 'prettierd', 'prettier', stop_after_first = true },
+    javascriptreact = { 'prettierd', 'prettier', stop_after_first = true },
+    typescript = { 'prettierd', 'prettier', stop_after_first = true },
+    typescriptreact = { 'prettierd', 'prettier', stop_after_first = true },
+    css = { 'prettierd', 'prettier', stop_after_first = true },
+    json = { 'prettierd', 'prettier', stop_after_first = true },
+    yaml = { 'prettierd', 'prettier', stop_after_first = true },
+  },
+  default_format_opts = {
+    lsp_format = 'fallback',
+  },
+  format_on_save = {
+    timeout_ms = 500,
+    lsp_format = 'fallback',
+  },
+})
 
 -- Treesitter parsers (highlighting is started natively in lua/core/autocmd.lua)
 local ok_ts, ts = pcall(require, 'nvim-treesitter')

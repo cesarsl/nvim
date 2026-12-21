@@ -28,6 +28,7 @@ opt.tabstop = 2
 opt.timeoutlen = 750
 opt.undofile = true
 opt.updatetime = 300
+opt.winborder = 'rounded'
 opt.wrap = false
 opt.writebackup = false
 
