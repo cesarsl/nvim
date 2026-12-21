@@ -122,6 +122,7 @@ lsp.enable({
   'jsonls',
   'lua_ls',
   'pyright',
+  'svelte',
   'tsc',
   'yamlls',
 })

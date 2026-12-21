@@ -139,6 +139,7 @@ require('conform').setup({
     typescriptreact = { 'prettierd', 'prettier', stop_after_first = true },
     css = { 'prettierd', 'prettier', stop_after_first = true },
     json = { 'prettierd', 'prettier', stop_after_first = true },
+    svelte = { 'prettierd', 'prettier', stop_after_first = true },
     yaml = { 'prettierd', 'prettier', stop_after_first = true },
   },
   default_format_opts = {
@@ -173,6 +174,7 @@ if ok_ts and ts.install then
     'python',
     'regex',
     'sql',
+    'svelte',
     'toml',
     'tsx',
     'typescript',

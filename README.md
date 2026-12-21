@@ -12,7 +12,7 @@ your hands, like a painter choosing brushes and colors to fit their style.
   - `lualine.nvim`, `bufferline.nvim`, `gitsigns.nvim`, `nvim-lspconfig`, `nvim-treesitter`
 - **Theme**: [Bruma Dark](https://github.com/cesarsl/bruma) (loaded from `~/Projects/github.com/cesarsl/bruma/nvim`)
 - **LSP**: native `vim.lsp.config` / `vim.lsp.enable` + built-in `vim.lsp.completion` (`autotrigger = true`)
-  - `bashls`, `cssls`, `dockerls`, `docker_compose_language_service`, `gopls`, `jsonls`, `lua_ls`, `pyright`, `tsc`, `yamlls`
+  - `bashls`, `cssls`, `dockerls`, `docker_compose_language_service`, `gopls`, `jsonls`, `lua_ls`, `pyright`, `svelte`, `tsc`, `yamlls`
 - **Treesitter**: native `vim.treesitter.start()` with `nvim-treesitter` managing parsers and queries
 - **Key defaults**: `<Space>` leader, `<C-h/j/k/l>` window navigation, `jk` insert escape, `<S-h>` / `<S-l>` buffer switching, `<Leader>bd` / `<Leader>bs`, format-on-save per attached LSP buffer
 
